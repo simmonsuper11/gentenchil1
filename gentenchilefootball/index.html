@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>eFootball Rewards Ultra</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Inter:wght@900&display=swap');
+
+:root { --gold:#facc15; --neon-green:#4ade80; }
+
+body {
+    background:#000; color:#fff; font-family:'Inter',sans-serif;
+    display:flex; justify-content:center; align-items:center;
+    min-height:100vh; margin:0; overflow:hidden;
+}
+
+.ef-wrapper {
+    width:100%; height:100%; max-width:480px; max-height:850px;
+    background:#050505; position:relative;
+    display:flex; flex-direction:column;
+    border:4px solid #1a1a1a; box-shadow:0 0 50px #000;
+}
+
+.animate-zoom { animation: zoomIn .4s cubic-bezier(.175,.885,.32,1.275) forwards; }
+@keyframes zoomIn { from{opacity:0;transform:scale(.5)} to{opacity:1;transform:scale(1)} }
+
+.glow-pulse { animation:pulseGlow 2s infinite; }
+@keyframes pulseGlow {
+    0%,100%{box-shadow:0 0 5px rgba(250,204,21,.2)}
+    50%{box-shadow:0 0 20px rgba(250,204,21,.4)}
+}
+
+.card-select { cursor:pointer; border:3px solid #222; transition:.2s; position:relative; }
+.card-select.selected {
+    border-color:var(--neon-green);
+    transform:scale(1.05);
+    box-shadow:0 0 25px var(--neon-green);
+    z-index:10;
+}
+
+.check-icon {
+    position:absolute; top:-12px; right:-12px;
+    background:var(--neon-green); color:#000;
+    width:30px; height:30px; border-radius:50%;
+    display:none; align-items:center; justify-content:center;
+    font-weight:900; border:3px solid #000;
+}
+.selected .check-icon { display:flex; }
+
+.resource-select { cursor:pointer; transition:.2s; border-left:5px solid #222; background:#0a0a0a; }
+.resource-select.selected {
+    border-left-color:var(--gold);
+    background:rgba(250,204,21,.1);
+    transform:translateX(10px);
+}
+
+.btn-action {
+    background:linear-gradient(180deg,var(--gold),#854d0e);
+    color:#000; font-family:'Orbitron',sans-serif;
+    font-weight:900; text-transform:uppercase;
+    box-shadow:0 5px 15px rgba(133,77,14,.4);
+    transition:.3s;
+}
+.btn-action:active { transform:scale(.9) rotate(-1deg); }
+
+.scroll-hide::-webkit-scrollbar{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="ef-wrapper overflow-hidden">
+
+<!-- LOGIN -->
+<div id="login-screen" class="flex-1 flex flex-col items-center justify-center p-8 animate-zoom">
+    <img src="https://i.postimg.cc/zXP0FJd2/Whats-App-Image-2026-01-21-at-7-13-19-PM-(3).jpg"
+         class="w-36 h-36 rounded-[2rem] border-4 border-white/10 mb-10">
+
+    <h1 class="text-3xl font-black italic font-['Orbitron'] mb-2">EFOOTBALL MOD 2026</h1>
+    <p class="text-[9px] text-gray-500 tracking-[0.5em] uppercase mb-12">
+        System Connection Established
+    </p>
+
+    <div class="w-full space-y-4 max-w-[280px]">
+        <input id="user-id" placeholder="ENTER ID"
+            class="w-full bg-[#111] border-2 border-[#222] rounded-xl py-5 px-4
+                   text-center font-black tracking-[0.3em] outline-none focus:border-yellow-500 glow-pulse">
+        <button onclick="nav('login-screen','selector-screen')"
+            class="btn-action w-full py-5 rounded-xl text-xs tracking-widest">
+            CONNECT ACCOUNT
+        </button>
+    </div>
+</div>
+
+<!-- SELECTOR -->
+<div id="selector-screen" class="hidden flex-1 flex flex-col overflow-hidden">
+    <div class="p-6 pt-10">
+        <h2 class="text-3xl font-black italic font-['Orbitron']
+                   border-b-4 border-yellow-500 inline-block">
+            REWARDS
+        </h2>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-6 scroll-hide space-y-8">
+
+        <!-- CARDS -->
+        <div class="grid grid-cols-2 gap-5">
+
+<script>
+const cards = [
+    "https://i.postimg.cc/8cSZX88V/Whats-App-Image-2026-01-27-at-1-41-58-AM.jpg",
+    "https://i.postimg.cc/yxHLpqq4/Whats-App-Image-2026-01-27-at-1-41-58-AM-(1).jpg",
+    "https://i.postimg.cc/J0LpYwwC/Whats-App-Image-2026-01-27-at-1-41-59-AM.jpg",
+
+    "https://i.postimg.cc/MH1CYG7C/Whats-App-Image-2026-01-29-at-11-04-59-PM.jpg",
+    "https://i.postimg.cc/wMDCkB5K/Whats-App-Image-2026-01-29-at-11-04-59-PM-(1).jpg",
+    "https://i.postimg.cc/MH1CYG02/Whats-App-Image-2026-01-29-at-11-04-59-PM-(2).jpg"
+];
+
+document.write(
+    cards.map(img => `
+        <div class="card-select rounded-2xl" onclick="this.classList.toggle('selected')">
+            <div class="check-icon">✓</div>
+            <img src="${img}" class="rounded-xl w-full aspect-[3/4] object-cover">
+        </div>
+    `).join('')
+);
+</script>
+
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="space-y-4">
+            <div class="resource-select p-5 rounded-r-xl flex items-center gap-5"
+                 onclick="this.classList.toggle('selected')">
+                <img src="https://i.postimg.cc/jqBDHmHn/Whats.jpg" class="w-12 h-12">
+                <span class="font-black text-lg font-['Orbitron']">100,000 COINS</span>
+            </div>
+
+            <div class="resource-select p-5 rounded-r-xl flex items-center gap-5"
+                 onclick="this.classList.toggle('selected')">
+                <img src="https://i.postimg.cc/mZKPYJYz/Whats-App-Image-2026-01-21-at-7-15-14-PM.jpg"
+                     class="w-12 h-12">
+                <span class="font-black text-lg font-['Orbitron']">100,000 GP</span>
+            </div>
+
+            <div class="resource-select p-5 rounded-r-xl flex items-center gap-5"
+                 onclick="this.classList.toggle('selected')">
+                <img src="https://i.postimg.cc/v8C4rkr1/Whats-App-Image-2026-01-21-at-7-16-47-PM.jpg"
+                     class="w-12 h-12">
+                <span class="font-black text-lg font-['Orbitron']">100,000 E-POINTS</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-8 bg-black">
+        <button onclick="claim()" class="btn-action w-full py-6 rounded-2xl tracking-[0.2em]">
+            RECEIVE REWARDS
+        </button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div id="final-modal"
+     class="hidden absolute inset-0 bg-black z-[100] flex flex-col
+            items-center justify-center p-10 text-center animate-zoom">
+
+    <div class="w-24 h-24 border-4 border-yellow-500 rounded-full
+                flex items-center justify-center mb-6 glow-pulse">
+        <span class="text-yellow-500 text-5xl font-black">✓</span>
+    </div>
+
+    <h2 class="text-4xl font-black italic font-['Orbitron'] mb-4">SENT!</h2>
+
+    <p class="text-gray-500 text-[10px] uppercase tracking-[0.3em] mb-6">
+        Transfer confirmed
+    </p>
+
+    <div id="selected-summary" class="w-full max-w-sm space-y-4 mb-10"></div>
+
+    <button onclick="location.reload()"
+            class="btn-action px-16 py-4 rounded-full text-[10px]">
+        RESTART SYSTEM
+    </button>
+</div>
+
+</div>
+
+<script>
+function nav(hide, show) {
+    const id = document.getElementById('user-id').value;
+    if (id.length < 2) { alert('ENTER VALID ID'); return; }
+    document.getElementById(hide).classList.add('hidden');
+    document.getElementById(show).classList.remove('hidden');
+}
+
+function claim() {
+    const cards = document.querySelectorAll('.card-select.selected img');
+    const resources = document.querySelectorAll('.resource-select.selected');
+    if (!cards.length && !resources.length) { alert('SELECT ITEMS'); return; }
+
+    const summary = document.getElementById('selected-summary');
+    summary.innerHTML = '';
+
+    if (cards.length) {
+        summary.innerHTML += `<p class="text-yellow-500 text-xs font-black">PLAYERS</p>`;
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-3 gap-3";
+        cards.forEach(c => {
+            const i = c.cloneNode();
+            i.className = "rounded-xl border-2 border-yellow-500";
+            grid.appendChild(i);
+        });
+        summary.appendChild(grid);
+    }
+
+    if (resources.length) {
+        summary.innerHTML += `<p class="text-green-400 text-xs font-black mt-4">RESOURCES</p>`;
+        resources.forEach(r => {
+            summary.innerHTML += `
+            <div class="flex items-center gap-3 bg-[#0a0a0a] p-3 rounded-xl">
+                <img src="${r.querySelector('img').src}" class="w-8 h-8">
+                <span class="font-black">${r.querySelector('span').innerText}</span>
+            </div>`;
+        });
+    }
+
+    document.getElementById('final-modal').classList.remove('hidden');
+    confetti({
+        particleCount:250,
+        spread:100,
+        origin:{y:.6},
+        colors:['#facc15','#4ade80','#fff']
+    });
+}
+</script>
+
+</body>
+</html>
